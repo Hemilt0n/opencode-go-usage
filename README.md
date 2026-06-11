@@ -51,7 +51,7 @@ export OPENCODE_GO_AUTH_COOKIE=Fe26.2**...
 
 ### API key (future)
 
-When the `/zen/go/v1/usage` API endpoint goes live, set `OPENCODE_GO_API_KEY` instead:
+A [PR](https://github.com/anomalyco/opencode/pull/16513) is open to add `GET /zen/go/v1/usage`. Once merged, you'll be able to use the Go API key directly:
 
 ```
 OPENCODE_GO_API_KEY=sk-...
