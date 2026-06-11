@@ -13,18 +13,17 @@ OpenCode Go Usage:
 ## Install
 
 ```bash
-uvx opencode-go-usage
+uvx --from git+https://github.com/Hemilt0n/opencode-go-usage opencode-go-usage
 ```
 
 Or run from source:
 
 ```bash
-git clone https://github.com/.../opencode-go-usage
+git clone https://github.com/Hemilt0n/opencode-go-usage
 cd opencode-go-usage
 uv sync
 uv run opencode-go-usage
 ```
-
 ## Setup
 
 Create `.env.private` in the directory you run the command from:
@@ -67,3 +66,7 @@ opencode-go-usage [--json]
 `--json` outputs machine-readable JSON.
 
 Colors: green (<50%), yellow (50–80%), red (>80%).
+
+---
+
+[OpenCode](https://github.com/anomalyco/opencode) — the AI coding agent.
