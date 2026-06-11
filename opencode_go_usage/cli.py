@@ -6,7 +6,6 @@ import json
 import os
 import re
 import sys
-from pathlib import Path
 
 import httpx
 
@@ -170,6 +169,7 @@ def format_output(data: dict) -> str:
 
 def _load_dotenv() -> None:
     """Load .env.private from cwd, never overriding existing env vars."""
+    from pathlib import Path
     dotenv_path = Path.cwd() / ".env.private"
     if not dotenv_path.is_file():
         return
@@ -200,27 +200,18 @@ def main() -> None:
     elif api_key:
         data = asyncio.run(fetch_api(api_key))
     else:
-        print("No credentials found.\n")
-        try:
-            ws = input("Workspace ID: ").strip()
-            if not ws:
-                print("\nGet it from https://opencode.ai/workspace/<ID>/go")
-                sys.exit(1)
-            cookie = input("Auth cookie: ").strip()
-            if not cookie:
-                print("\nGet it from DevTools (F12) → Application → Cookies → opencode.ai → auth")
-                sys.exit(1)
-        except (EOFError, KeyboardInterrupt):
-            print()
-            sys.exit(1)
-        env_path = Path(".env.private")
-        env_path.write_text(
-            f"OPENCODE_GO_WORKSPACE_ID={ws}\nOPENCODE_GO_AUTH_COOKIE={cookie}\n"
+        print(
+            "No credentials configured.\n"
+            "\n"
+            "▸ Workspace ID + auth cookie (recommended):\n"
+            "  1. Workspace ID: from https://opencode.ai/workspace/<ID>/go\n"
+            "  2. Auth cookie: DevTools (F12) → Application → Cookies → opencode.ai\n"
+            "     copy the 'auth' cookie (starts with Fe26.2**)\n"
+            "  3. Write to .env.private or export OPENCODE_GO_WORKSPACE_ID + OPENCODE_GO_AUTH_COOKIE\n"
+            "\n"
+            "Then run: opencode-go-usage",
         )
-        print(f"\nSaved to {env_path.resolve()}")
-        os.environ["OPENCODE_GO_WORKSPACE_ID"] = ws
-        os.environ["OPENCODE_GO_AUTH_COOKIE"] = cookie
-        data = asyncio.run(fetch_html(ws, cookie))
+        sys.exit(1)
 
     if args.json:
         print(json.dumps(data, indent=2))
