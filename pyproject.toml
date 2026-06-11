@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opencode-go-usage"
+version = "0.1.0"
+description = "CLI tool to check OpenCode Go subscription usage"
+
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "OpenCode Go Usage Contributors" }]
+keywords = ["opencode", "go", "usage", "subscription"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = ["httpx"]
+
+[project.scripts]
+opencode-go-usage = "opencode_go_usage.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["opencode_go_usage"]
